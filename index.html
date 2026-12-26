@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio CBC — Belajar Cipher Block Chaining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="topline">
+          <div class="eyebrow"><span class="dot"></span> KRIPTOGRAFI · MODUL CBC</div>
+          <div class="assignment">TUGAS <strong>06</strong></div>
+        </div>
+        <div class="student-card">
+          <div class="student-mark">AS</div>
+          <div><span>NAMA</span><strong>AGUS SALIM</strong></div>
+          <div class="student-divider"></div>
+          <div><span>NIM</span><strong>524012001</strong></div>
+        </div>
+        <h1>Kalkulator <em>Cipher Block Chaining</em></h1>
+        <p>Simulasikan enkripsi dan dekripsi CBC, lalu ikuti setiap operasi XOR blok demi blok.</p>
+      </header>
+      <section class="workspace">
+        <aside class="panel controls">
+          <div class="panel-title"><span>01</span><h2>Parameter</h2></div>
+          <label>Format input<select id="format"><option value="bin">Biner (blok 4 bit)</option><option value="hex">Heksadesimal (blok 2 digit)</option></select></label>
+          <label>Plaintext<input id="plaintext" value="1100101111001010" spellcheck="false" autocomplete="off" /><small id="plainHint">Contoh: 1100 1011 1100 1010</small></label>
+          <div class="two-col"><label>IV<input id="iv" value="1010" spellcheck="false" autocomplete="off" /></label><label>Kunci<input id="key" value="1100" spellcheck="false" autocomplete="off" /></label></div>
+          <div class="actions"><button class="primary" id="encryptBtn">Enkripsi <span>↗</span></button><button class="secondary" id="decryptBtn">Dekripsi <span>↙</span></button></div>
+          <div class="assumption"><strong>Model latihan</strong><br />Fungsi blok yang dipakai: <code>E<sub>K</sub>(X) = X ⊕ K</code></div>
+          <div class="presets"><span>Preset cepat</span><button data-preset="bin">Soal 1 · Biner</button><button data-preset="hex">Soal 2 · Hex</button></div>
+        </aside>
+        <section class="panel results">
+          <div class="result-head"><div class="panel-title"><span>02</span><h2>Hasil simulasi</h2></div><div class="status" id="status">Siap dihitung</div></div>
+          <div class="output-card"><div class="output-label">CIPHERTEXT</div><div class="cipher" id="ciphertext">—</div><div class="output-label">PLAINTEXT HASIL DEKRIPSI</div><div class="decrypted" id="decrypted">—</div></div>
+          <div class="error" id="error" role="alert"></div>
+          <div class="steps-head"><h3>Jejak perhitungan</h3><span id="stepCount">0 blok</span></div>
+          <div class="step-table" id="steps"><div class="empty"><span>⊕</span><p>Masukkan parameter lalu tekan <b>Enkripsi</b>.</p></div></div>
+        </section>
+      </section>
+      <section class="formula panel"><div class="panel-title"><span>03</span><h2>Rumus CBC ringkas</h2></div><div class="formula-grid"><div><b>Enkripsi</b><code>C₁ = E<sub>K</sub>(P₁ ⊕ IV)<br />Cᵢ = E<sub>K</sub>(Pᵢ ⊕ Cᵢ₋₁)</code></div><div><b>Dekripsi</b><code>P₁ = D<sub>K</sub>(C₁) ⊕ IV<br />Pᵢ = D<sub>K</sub>(Cᵢ) ⊕ Cᵢ₋₁</code></div><div><b>Operasi XOR</b><code>0 ⊕ 0 = 0 &nbsp; 1 ⊕ 1 = 0<br />0 ⊕ 1 = 1 &nbsp; 1 ⊕ 0 = 1</code></div></div></section>
+      <section class="full-results panel">
+        <div class="panel-title"><span>04</span><h2>Hasil pengerjaan lengkap</h2></div>
+        <p class="section-intro">Rekap jawaban berdasarkan model latihan <code>E<sub>K</sub>(X) = X ⊕ K</code>.</p>
+        <div class="answer-grid">
+          <article class="answer-card"><div class="answer-top"><span>SOAL 1</span><b>Biner · blok 4 bit</b></div><div class="answer-meta"><span>Plaintext</span><code>1100 1011 1100 1010</code><span>IV</span><code>1010</code><span>Kunci</span><code>1100</code></div><div class="answer-row"><strong>Enkripsi</strong><code>C₁=1010 · C₂=1101 · C₃=1101 · C₄=1011</code></div><div class="answer-row result-row"><strong>Ciphertext</strong><code>1010 1101 1101 1011</code></div><div class="answer-row"><strong>Dekripsi</strong><code>P₁=1100 · P₂=1011 · P₃=1100 · P₄=1010</code></div><div class="answer-row result-row"><strong>Plaintext akhir</strong><code>1100 1011 1100 1010</code></div></article>
+          <article class="answer-card"><div class="answer-top"><span>SOAL 2</span><b>Heksadesimal · blok 2 digit</b></div><div class="answer-meta"><span>Plaintext</span><code>72 8A 6B</code><span>IV</span><code>16</code><span>Kunci</span><code>3F</code></div><div class="answer-row"><strong>Enkripsi</strong><code>C₁=5B · C₂=EE · C₃=BA</code></div><div class="answer-row result-row"><strong>Ciphertext</strong><code>5B EE BA</code></div><div class="answer-row"><strong>Dekripsi</strong><code>P₁=72 · P₂=8A · P₃=6B</code></div><div class="answer-row result-row"><strong>Plaintext akhir</strong><code>72 8A 6B</code></div></article>
+        </div>
+      </section>
+      <section class="algorithm-layout">
+        <article class="algorithm panel"><div class="panel-title"><span>05</span><h2>Algoritma CBC</h2></div><ol><li><b>Input:</b> plaintext, IV, kunci, dan ukuran blok.</li><li>Bagi plaintext menjadi blok <code>P₁, P₂, ..., Pₙ</code>.</li><li>Untuk blok pertama, lakukan <code>P₁ ⊕ IV</code>.</li><li>Untuk blok berikutnya, lakukan <code>Pᵢ ⊕ Cᵢ₋₁</code>.</li><li>Enkripsikan hasil XOR dengan kunci: <code>Cᵢ = E<sub>K</sub>(XOR)</code>.</li><li>Ulangi sampai semua blok selesai dan gabungkan seluruh <code>Cᵢ</code>.</li><li>Pada dekripsi, lakukan <code>D<sub>K</sub>(Cᵢ)</code>, lalu XOR dengan IV atau ciphertext sebelumnya.</li></ol></article>
+        <article class="flow panel"><div class="panel-title"><span>06</span><h2>Flowchart proses</h2></div><div class="flowchart"><div class="flow-node start">Mulai</div><div class="flow-arrow">↓</div><div class="flow-node input-node">Input Plaintext, IV, Kunci</div><div class="flow-arrow">↓</div><div class="flow-node process">Bagi plaintext menjadi blok</div><div class="flow-arrow">↓</div><div class="flow-node decision">Blok pertama?</div><div class="flow-branches"><div><small>Ya</small><div class="flow-arrow">↓</div><div class="flow-node mini">X = Pᵢ ⊕ IV</div></div><div><small>Tidak</small><div class="flow-arrow">↓</div><div class="flow-node mini">X = Pᵢ ⊕ Cᵢ₋₁</div></div></div><div class="flow-arrow">↓</div><div class="flow-node process">Cᵢ = X ⊕ K</div><div class="flow-arrow">↓</div><div class="flow-node decision">Semua blok selesai?</div><div class="flow-branches final-branches"><div><small>Belum</small><div class="flow-arrow">↓</div><div class="flow-node mini">Ambil blok berikutnya</div><div class="flow-loop-label">↺ kembali ke proses XOR</div></div><div><small>Ya</small><div class="flow-arrow">↓</div><div class="flow-node mini">Gabungkan Cᵢ</div></div></div><div class="flow-arrow">↓</div><div class="flow-node end">Selesai</div></div></article>
+      </section>
+      <footer>Studio CBC · dibuat untuk latihan memahami alur blok, bukan untuk keamanan produksi.</footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
